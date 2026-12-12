@@ -17,3 +17,33 @@
 В SQLite запись можно показать командой `sqlite3 Маня.sqlite3 "SELECT code, mode, pickup FROM orders;"`. В облачной сборке используется её собственная база, отдельно от локальной SQLite. Корзина хранится в браузере, оформленный заказ — в базе. Доступ к конкретному заказу осуществляется по случайному коду. Контактные данные и платёжные реквизиты не собираются.
 
 Фотографии витрины загружаются с внешних сайтов. Обложка: CANELA, Behance. Зимняя композиция: Butter Boutique Christmas, Behance. Фото выпечки в коробке: St. George Bakery. Остальные фото: Unsplash. КБЖУ на порцию ориентировочное, для демонстрационных рецептур.
+
+## Схема базы данных
+
+```mermaid
+erDiagram
+    orders ||--o{ order_items : "содержит"
+    products ||--o{ order_items : "входит в состав"
+
+    orders {
+        TEXT code PK
+        TEXT request_id UK
+        TEXT mode
+        TEXT pickup
+        TEXT created_at
+    }
+
+    products {
+        TEXT id PK
+        TEXT name
+        INTEGER price
+        INTEGER daily_stock
+    }
+
+    order_items {
+        TEXT order_code PK, FK
+        TEXT product_id PK, FK
+        INTEGER quantity
+        INTEGER unit_price
+    }
+```
